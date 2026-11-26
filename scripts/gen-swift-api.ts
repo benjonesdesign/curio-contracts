@@ -89,6 +89,11 @@ import {
   UndoKeepItRequestSchema, UndoKeepItResponseSchema, UndoKeepItOutcomeSchema, UndoKeepItRefusalReasonSchema,
 } from "../src/api/quick-scan-owned.js";
 import {
+  ChangeCardHistoryResponseSchema, ChangeCardHistoryEventSchema, ChangeCardSnapshotSchema,
+  ChangeCardUndoRefusalReasonSchema, ChangeCardUndoOutcomeSchema, ChangeCardRestorableSchema,
+  UndoChangeCardRequestSchema, UndoChangeCardResponseSchema,
+} from "../src/api/inventory-change-card-undo.js";
+import {
   MineRequestSchema, SetAsideRequestSchema, PutBackRequestSchema, StopHoldingRequestSchema, InventoryChangeResponseSchema,
   InventoryChangeResultSchema, InventoryChangeSummarySchema, InventoryChangeRefusalReasonSchema,
   InventoryChangeOutcomeSchema, StatsResponseSchema, InventoryCountsSchema, CollectionValueSchema,
@@ -234,6 +239,11 @@ registerName(KeepItOutcomeSchema, "KeepItOutcome");
 registerName(KeepItRefusalReasonSchema, "KeepItRefusalReason");
 registerName(UndoKeepItOutcomeSchema, "UndoKeepItOutcome");
 registerName(UndoKeepItRefusalReasonSchema, "UndoKeepItRefusalReason");
+registerName(ChangeCardUndoRefusalReasonSchema, "ChangeCardUndoRefusalReason");
+registerName(ChangeCardUndoOutcomeSchema, "ChangeCardUndoOutcome");
+registerName(ChangeCardRestorableSchema, "ChangeCardRestorable");
+registerName(ChangeCardSnapshotSchema, "ChangeCardSnapshot");
+registerName(ChangeCardHistoryEventSchema, "ChangeCardHistoryEvent");
 registerName(InventoryChangeResultSchema, "InventoryChangeResult");
 registerName(InventoryChangeSummarySchema, "InventoryChangeSummary");
 registerName(InventoryCountsSchema, "InventoryCounts");
@@ -316,6 +326,9 @@ emitSwift(KeepItRequestSchema, "KeepItRequest");
 emitSwift(KeepItResponseSchema, "KeepItResponse");
 emitSwift(UndoKeepItRequestSchema, "UndoKeepItRequest");
 emitSwift(UndoKeepItResponseSchema, "UndoKeepItResponse");
+emitSwift(ChangeCardHistoryResponseSchema, "ChangeCardHistoryResponse");
+emitSwift(UndoChangeCardRequestSchema, "UndoChangeCardRequest");
+emitSwift(UndoChangeCardResponseSchema, "UndoChangeCardResponse");
 emitSwift(StatsResponseSchema, "StatsResponse");
 emitSwift(GradedCreateRequestSchema, "GradedCreateRequest");
 emitSwift(GradedCreateResponseSchema, "GradedCreateResponse");

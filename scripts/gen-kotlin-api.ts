@@ -92,6 +92,11 @@ import {
   UndoKeepItRequestSchema, UndoKeepItResponseSchema, UndoKeepItOutcomeSchema, UndoKeepItRefusalReasonSchema,
 } from "../src/api/quick-scan-owned.js";
 import {
+  ChangeCardHistoryResponseSchema, ChangeCardHistoryEventSchema, ChangeCardSnapshotSchema,
+  ChangeCardUndoRefusalReasonSchema, ChangeCardUndoOutcomeSchema, ChangeCardRestorableSchema,
+  UndoChangeCardRequestSchema, UndoChangeCardResponseSchema,
+} from "../src/api/inventory-change-card-undo.js";
+import {
   MineRequestSchema, SetAsideRequestSchema, PutBackRequestSchema, StopHoldingRequestSchema, InventoryChangeResponseSchema,
   InventoryChangeResultSchema, InventoryChangeSummarySchema, InventoryChangeRefusalReasonSchema,
   InventoryChangeOutcomeSchema, StatsResponseSchema, InventoryCountsSchema, CollectionValueSchema,
@@ -237,6 +242,11 @@ registerName(KeepItOutcomeSchema, "KeepItOutcome");
 registerName(KeepItRefusalReasonSchema, "KeepItRefusalReason");
 registerName(UndoKeepItOutcomeSchema, "UndoKeepItOutcome");
 registerName(UndoKeepItRefusalReasonSchema, "UndoKeepItRefusalReason");
+registerName(ChangeCardUndoRefusalReasonSchema, "ChangeCardUndoRefusalReason");
+registerName(ChangeCardUndoOutcomeSchema, "ChangeCardUndoOutcome");
+registerName(ChangeCardRestorableSchema, "ChangeCardRestorable");
+registerName(ChangeCardSnapshotSchema, "ChangeCardSnapshot");
+registerName(ChangeCardHistoryEventSchema, "ChangeCardHistoryEvent");
 registerName(InventoryChangeResultSchema, "InventoryChangeResult");
 registerName(InventoryChangeSummarySchema, "InventoryChangeSummary");
 registerName(InventoryCountsSchema, "InventoryCounts");
@@ -319,6 +329,9 @@ emitKotlin(KeepItRequestSchema, "KeepItRequest");
 emitKotlin(KeepItResponseSchema, "KeepItResponse");
 emitKotlin(UndoKeepItRequestSchema, "UndoKeepItRequest");
 emitKotlin(UndoKeepItResponseSchema, "UndoKeepItResponse");
+emitKotlin(ChangeCardHistoryResponseSchema, "ChangeCardHistoryResponse");
+emitKotlin(UndoChangeCardRequestSchema, "UndoChangeCardRequest");
+emitKotlin(UndoChangeCardResponseSchema, "UndoChangeCardResponse");
 emitKotlin(StatsResponseSchema, "StatsResponse");
 emitKotlin(GradedCreateRequestSchema, "GradedCreateRequest");
 emitKotlin(GradedCreateResponseSchema, "GradedCreateResponse");
