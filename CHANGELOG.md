@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (DRAFT) — quick scan: owned copies, market line, "Keep it" (additive)
+## v0.2.3 — quick scan: owned copies, market line, "Keep it" (additive)
 
 New `src/api/quick-scan-owned.ts`, from canon `A-quick-scan.md` A4a/A4e. `QuickScanResponse` gains two OPTIONAL fields:
 `ownedCopies` (`OwnedCopiesSummary {count, conditions (seller-confirmed, distinct), listedOnEbayCount, copies[]}`; null when
@@ -11,7 +11,7 @@ medianAskGbp, listingCount, source, fetchedAt}`, every figure nullable, never 0 
 read `physical_cards`; Keep it inserts one row, spends no identification, sets no price. Per-copy non-null `sku`, `conditionConfirmedBySeller`, `listed`, `channel`; `market.unavailableReason` (`not_priced | no_listings | provider_outage`); `copy_limit_reached` refusal; `KeepItResponse.retryable` on `failed`; signed-out is a plain 401; `POST /api/quick-scan/keep/undo` (`UndoKeepIt*`: archives a just-kept copy; refuses `changed_since | not_found | not_kept_from_scan`). Swift and Kotlin emit it. Not tagged;
 the tag and the app pin bump are Ben's.
 
-## Unreleased (DRAFT, BE-6) — change-card undo (additive)
+## v0.2.3 — change-card undo (additive)
 
 New `src/api/inventory-change-card-undo.ts`: `GET /api/inventory/change-card/history` (`ChangeCardHistoryResponse`,
 newest-first events + a server-decided `undo {available, eventId, reason}`) and `POST /api/inventory/change-card/undo`
