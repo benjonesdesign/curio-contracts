@@ -29,5 +29,7 @@ export * from "./api/game-availability.js";
 export * from "./api/listing-preview.js";
 export * from "./api/inventory-change.js";
 export * from "./api/inventory-change-card.js";
+export * from "./api/inventory-change-card-undo.js";
 export * from "./api/inventory-graded.js";
 export * from "./api/inventory-list.js";
+export * from "./api/quick-scan-owned.js";

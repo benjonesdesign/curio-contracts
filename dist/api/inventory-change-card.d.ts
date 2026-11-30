@@ -124,11 +124,15 @@ export declare const ChangeCardResponseSchema: z.ZodEffects<z.ZodObject<{
     /** False when only the physical record was written and the legacy `cards` row could not be (the
      *  copy is still correct; a refresh of the legacy row happens on the next write). */
     legacyUpdated: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+    /** Whether Undo can be offered for this change (inventory-change-card-undo.ts). False when the change
+     *  stands but its audit record could not be written, so there is nothing to undo from. Absent on
+     *  `unchanged`, `refused` and `failed`. A client offers Undo only when this is true. */
+    undoAvailable: z.ZodOptional<z.ZodBoolean>;
 }, "strip", z.ZodTypeAny, {
-    outcome: "failed" | "changed" | "unchanged" | "refused";
+    outcome: "failed" | "refused" | "changed" | "unchanged";
     error?: string | null | undefined;
     status?: "RECEIVED" | "AWAITING_SCAN" | "PROCESSING" | "NEEDS_ID_REVIEW" | "NEEDS_CONDITION" | "NEEDS_DECISION" | "READY_TO_LIST" | "EBAY_DRAFT" | "LISTED" | "SOLD" | "PICKED" | "DISPATCHED" | "COMPLETED" | "EXCEPTION" | "RETURNED" | "ARCHIVED" | "UNMATCHED" | "HELD" | null | undefined;
-    reason?: "game_not_available" | "sold" | "archived" | "live_on_ebay" | "not_found" | "write_failed" | "target_not_found" | null | undefined;
+    reason?: "game_not_available" | "sold" | "archived" | "not_found" | "live_on_ebay" | "write_failed" | "target_not_found" | null | undefined;
     identity?: {
         game: string;
         name: string;
@@ -144,11 +148,12 @@ export declare const ChangeCardResponseSchema: z.ZodEffects<z.ZodObject<{
     cleared?: ("market_price" | "identity_confirmation")[] | undefined;
     kept?: ("sku" | "condition" | "asking_price" | "cost" | "notes" | "photos" | "allocation")[] | undefined;
     legacyUpdated?: boolean | null | undefined;
+    undoAvailable?: boolean | undefined;
 }, {
-    outcome: "failed" | "changed" | "unchanged" | "refused";
+    outcome: "failed" | "refused" | "changed" | "unchanged";
     error?: string | null | undefined;
     status?: "RECEIVED" | "AWAITING_SCAN" | "PROCESSING" | "NEEDS_ID_REVIEW" | "NEEDS_CONDITION" | "NEEDS_DECISION" | "READY_TO_LIST" | "EBAY_DRAFT" | "LISTED" | "SOLD" | "PICKED" | "DISPATCHED" | "COMPLETED" | "EXCEPTION" | "RETURNED" | "ARCHIVED" | "UNMATCHED" | "HELD" | null | undefined;
-    reason?: "game_not_available" | "sold" | "archived" | "live_on_ebay" | "not_found" | "write_failed" | "target_not_found" | null | undefined;
+    reason?: "game_not_available" | "sold" | "archived" | "not_found" | "live_on_ebay" | "write_failed" | "target_not_found" | null | undefined;
     identity?: {
         game: string;
         name: string;
@@ -164,11 +169,12 @@ export declare const ChangeCardResponseSchema: z.ZodEffects<z.ZodObject<{
     cleared?: ("market_price" | "identity_confirmation")[] | undefined;
     kept?: ("sku" | "condition" | "asking_price" | "cost" | "notes" | "photos" | "allocation")[] | undefined;
     legacyUpdated?: boolean | null | undefined;
+    undoAvailable?: boolean | undefined;
 }>, {
-    outcome: "failed" | "changed" | "unchanged" | "refused";
+    outcome: "failed" | "refused" | "changed" | "unchanged";
     error?: string | null | undefined;
     status?: "RECEIVED" | "AWAITING_SCAN" | "PROCESSING" | "NEEDS_ID_REVIEW" | "NEEDS_CONDITION" | "NEEDS_DECISION" | "READY_TO_LIST" | "EBAY_DRAFT" | "LISTED" | "SOLD" | "PICKED" | "DISPATCHED" | "COMPLETED" | "EXCEPTION" | "RETURNED" | "ARCHIVED" | "UNMATCHED" | "HELD" | null | undefined;
-    reason?: "game_not_available" | "sold" | "archived" | "live_on_ebay" | "not_found" | "write_failed" | "target_not_found" | null | undefined;
+    reason?: "game_not_available" | "sold" | "archived" | "not_found" | "live_on_ebay" | "write_failed" | "target_not_found" | null | undefined;
     identity?: {
         game: string;
         name: string;
@@ -184,11 +190,12 @@ export declare const ChangeCardResponseSchema: z.ZodEffects<z.ZodObject<{
     cleared?: ("market_price" | "identity_confirmation")[] | undefined;
     kept?: ("sku" | "condition" | "asking_price" | "cost" | "notes" | "photos" | "allocation")[] | undefined;
     legacyUpdated?: boolean | null | undefined;
+    undoAvailable?: boolean | undefined;
 }, {
-    outcome: "failed" | "changed" | "unchanged" | "refused";
+    outcome: "failed" | "refused" | "changed" | "unchanged";
     error?: string | null | undefined;
     status?: "RECEIVED" | "AWAITING_SCAN" | "PROCESSING" | "NEEDS_ID_REVIEW" | "NEEDS_CONDITION" | "NEEDS_DECISION" | "READY_TO_LIST" | "EBAY_DRAFT" | "LISTED" | "SOLD" | "PICKED" | "DISPATCHED" | "COMPLETED" | "EXCEPTION" | "RETURNED" | "ARCHIVED" | "UNMATCHED" | "HELD" | null | undefined;
-    reason?: "game_not_available" | "sold" | "archived" | "live_on_ebay" | "not_found" | "write_failed" | "target_not_found" | null | undefined;
+    reason?: "game_not_available" | "sold" | "archived" | "not_found" | "live_on_ebay" | "write_failed" | "target_not_found" | null | undefined;
     identity?: {
         game: string;
         name: string;
@@ -204,5 +211,6 @@ export declare const ChangeCardResponseSchema: z.ZodEffects<z.ZodObject<{
     cleared?: ("market_price" | "identity_confirmation")[] | undefined;
     kept?: ("sku" | "condition" | "asking_price" | "cost" | "notes" | "photos" | "allocation")[] | undefined;
     legacyUpdated?: boolean | null | undefined;
+    undoAvailable?: boolean | undefined;
 }>;
 export type ChangeCardResponse = z.infer<typeof ChangeCardResponseSchema>;

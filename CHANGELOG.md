@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased (DRAFT) — quick scan: owned copies, market line, "Keep it" (additive)
+
+New `src/api/quick-scan-owned.ts`, from canon `A-quick-scan.md` A4a/A4e. `QuickScanResponse` gains two OPTIONAL fields:
+`ownedCopies` (`OwnedCopiesSummary {count, conditions (seller-confirmed, distinct), listedOnEbayCount, copies[]}`; null when
+the scan is anonymous or unidentified, `count: 0` when the seller owns none) and `market` (`QuickScanMarket {lowGbp, highGbp,
+medianAskGbp, listingCount, source, fetchedAt}`, every figure nullable, never 0 for unknown). New `POST /api/quick-scan/keep`
+(`KeepItRequest {game, nativeId, condition?, clientRequestId?}` -> `KeepItResponse`: `added | refused | failed`, with the `copy`
+(SKU), its 1-based `ordinal`, `ownedCount`, `replayed`; refusals `card_unknown`, `game_unavailable`). No new table: owned copies
+read `physical_cards`; Keep it inserts one row, spends no identification, sets no price. Per-copy non-null `sku`, `conditionConfirmedBySeller`, `listed`, `channel`; `market.unavailableReason` (`not_priced | no_listings | provider_outage`); `copy_limit_reached` refusal; `KeepItResponse.retryable` on `failed`; signed-out is a plain 401; `POST /api/quick-scan/keep/undo` (`UndoKeepIt*`: archives a just-kept copy; refuses `changed_since | not_found | not_kept_from_scan`). Swift and Kotlin emit it. Not tagged;
+the tag and the app pin bump are Ben's.
+
+## Unreleased (DRAFT, BE-6) — change-card undo (additive)
+
+New `src/api/inventory-change-card-undo.ts`: `GET /api/inventory/change-card/history` (`ChangeCardHistoryResponse`,
+newest-first events + a server-decided `undo {available, eventId, reason}`) and `POST /api/inventory/change-card/undo`
+(`UndoChangeCardRequest {physical_card_id, event_id}` -> `UndoChangeCardResponse`: `undone | refused | failed`, with
+`restored` / `notRestored`). `ChangeCardResponse` gains optional `undoAvailable` (false when the change stood but its audit
+row could not be written). No new table: history is the existing `audit_events` rows. Undo restores the identity, `status`
+and `id_verified_by_seller` exactly; market prices only when the event recorded them (older events: `notRestored`).
+Refusals: `no_change_to_undo`, `changed_since`, `live_on_ebay`, `sold`, `archived`, `not_found`; failure `write_failed`.
+Swift and Kotlin emit it. Not tagged; the tag and the app pin bump are Ben's.
+
 
 ## v0.2.2 (UNTAGGED, in progress) — grade a copy that already exists (additive)
 
